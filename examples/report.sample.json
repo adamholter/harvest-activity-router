@@ -1,0 +1,31 @@
+{
+  "time_blocks": [
+    {
+      "id": 101,
+      "submitted": false,
+      "harvest_project_id": 10,
+      "task_guess": "Brainstorm agent evaluation workflow",
+      "summary": "Compared model output quality for a new internal workflow",
+      "hours": 0.5,
+      "raw_activities": "{\"apps\":{\"Cursor\":{\"count\":34}},\"urls\":{\"https://docs.example.com/models\":8}}"
+    },
+    {
+      "id": 102,
+      "submitted": false,
+      "harvest_project_id": 20,
+      "task_guess": "Programming router",
+      "summary": "Built a local operator CLI and tested dry-run behavior",
+      "hours": 1.0,
+      "raw_activities": "{\"apps\":{\"Terminal\":{\"count\":40}},\"urls\":{\"https://github.com/example/repo\":5}}"
+    },
+    {
+      "id": 103,
+      "submitted": false,
+      "harvest_project_id": null,
+      "task_guess": "Unknown",
+      "summary": "Mixed Slack triage, browser research, and project cleanup",
+      "hours": 0.5,
+      "raw_activities": "{\"apps\":{\"Slack\":{\"count\":10},\"Google Chrome\":{\"count\":18}},\"urls\":{\"https://slack.com/app_redirect\":3,\"https://example.com/case-study\":2}}"
+    }
+  ]
+}

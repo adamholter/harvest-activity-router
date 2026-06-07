@@ -1,0 +1,34 @@
+{
+  "projects": [
+    {
+      "id": 10,
+      "client_name": "Ironwood LABS",
+      "name": "Internal R&D",
+      "tasks": [
+        { "id": 1001, "name": "Brainstorming" },
+        { "id": 1002, "name": "Research" },
+        { "id": 1003, "name": "R&D" }
+      ]
+    },
+    {
+      "id": 20,
+      "client_name": "Ironwood Overhead",
+      "name": "Operator Systems",
+      "tasks": [
+        { "id": 2001, "name": "Building Productivity Tools" },
+        { "id": 2002, "name": "Business Development" },
+        { "id": 2003, "name": "Research and News" }
+      ]
+    },
+    {
+      "id": 30,
+      "client_name": "Client Alpha",
+      "name": "Campaign Delivery",
+      "tasks": [
+        { "id": 3001, "name": "Programming" },
+        { "id": 3002, "name": "Design" },
+        { "id": 3003, "name": "Project Management" }
+      ]
+    }
+  ]
+}

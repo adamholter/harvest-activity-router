@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+  <rect width="1400" height="900" fill="#f7f5ef"/>
+  <g stroke="#111" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 78 L1332 60 L1348 815 L88 838 Z"/>
+    <path d="M118 165 L603 165"/>
+    <path d="M118 192 L525 192"/>
+    <path d="M96 235 L1304 235"/>
+    <rect x="110" y="280" width="360" height="210" rx="24"/>
+    <rect x="526" y="280" width="360" height="210" rx="24"/>
+    <rect x="942" y="280" width="260" height="210" rx="24"/>
+    <path d="M470 386 L526 386"/>
+    <path d="M886 386 L942 386"/>
+    <path d="M1192 386 L1276 386"/>
+    <path d="M1232 346 L1276 386 L1232 426"/>
+    <path d="M130 584 L1280 584"/>
+    <rect x="110" y="622" width="1180" height="158" rx="18"/>
+  </g>
+  <g font-family="Arial, sans-serif" fill="#111">
+    <text x="116" y="123" font-size="48" font-weight="700">Harvest Activity Router</text>
+    <text x="116" y="203" font-size="28">Turn local activity blocks into Harvest-ready entries, then use Codex only for the fuzzy ones.</text>
+
+    <text x="140" y="332" font-size="34" font-weight="700">1. Load Inputs</text>
+    <text x="140" y="374" font-size="24">report.json</text>
+    <text x="140" y="410" font-size="24">projects.json</text>
+    <text x="140" y="446" font-size="24">daily-note.md</text>
+
+    <text x="556" y="332" font-size="34" font-weight="700">2. Route Obvious Blocks</text>
+    <text x="556" y="374" font-size="24">explicit task IDs</text>
+    <text x="556" y="410" font-size="24">small routing rules</text>
+    <text x="556" y="446" font-size="24">skip idle blocks</text>
+
+    <text x="968" y="332" font-size="34" font-weight="700">3. Escalate</text>
+    <text x="968" y="374" font-size="24">Codex only</text>
+    <text x="968" y="410" font-size="24">for ambiguous</text>
+    <text x="968" y="446" font-size="24">leftovers</text>
+
+    <text x="140" y="676" font-size="30" font-weight="700">Sample dry run</text>
+    <text x="140" y="724" font-size="24" font-family="Courier New, monospace">[router] 3 unsubmitted blocks found</text>
+    <text x="140" y="758" font-size="24" font-family="Courier New, monospace">[router] Deterministic routes: 2</text>
+    <text x="660" y="724" font-size="24" font-family="Courier New, monospace">[router] Ambiguous blocks: 1</text>
+    <text x="660" y="758" font-size="24" font-family="Courier New, monospace">[router] Dry run: 3 entries, 2.0h total</text>
+  </g>
+</svg>

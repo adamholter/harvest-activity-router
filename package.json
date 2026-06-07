@@ -1,0 +1,20 @@
+{
+  "name": "harvest-activity-router",
+  "version": "0.1.0",
+  "description": "Route local activity blocks into Harvest projects and tasks, with optional Codex help for ambiguous blocks.",
+  "type": "module",
+  "bin": {
+    "harvest-activity-router": "./bin/harvest-activity-router.mjs"
+  },
+  "scripts": {
+    "check": "node --check ./bin/harvest-activity-router.mjs",
+    "dry-run": "node ./bin/harvest-activity-router.mjs --report-file ./examples/report.sample.json --projects-file ./examples/projects.sample.json --daily-note-file ./examples/daily-note.sample.md --codex-json-file ./examples/codex-response.sample.json --dry-run --output-file ./examples/dry-run-output.json"
+  },
+  "keywords": [
+    "harvest",
+    "time-tracking",
+    "cli",
+    "codex"
+  ],
+  "license": "MIT"
+}
