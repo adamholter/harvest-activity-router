@@ -2,7 +2,7 @@
   "projects": [
     {
       "id": 10,
-      "client_name": "Ironwood LABS",
+      "client_name": "Internal Lab",
       "name": "Internal R&D",
       "tasks": [
         { "id": 1001, "name": "Brainstorming" },
@@ -12,8 +12,8 @@
     },
     {
       "id": 20,
-      "client_name": "Ironwood Overhead",
-      "name": "Operator Systems",
+      "client_name": "Operations Overhead",
+      "name": "Workflow Systems",
       "tasks": [
         { "id": 2001, "name": "Building Productivity Tools" },
         { "id": 2002, "name": "Business Development" },

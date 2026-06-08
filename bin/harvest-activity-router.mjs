@@ -54,6 +54,10 @@ function normalizeName(value) {
   return String(value || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 }
 
+function tokenize(value) {
+  return normalizeName(value).split(/\s+/).filter(Boolean);
+}
+
 function findTaskId(project, preferredNames) {
   const tasks = Array.isArray(project?.tasks) ? project.tasks : [];
   const normalized = new Map(tasks.map((task) => [normalizeName(task.name), task.id]));
@@ -67,33 +71,42 @@ function findTaskId(project, preferredNames) {
 function inferTaskId(block, project) {
   if (block.harvest_task_id) return block.harvest_task_id;
 
-  const projectName = normalizeName(`${project?.client_name || ''} ${project?.name || ''}`);
-  const taskGuess = normalizeName(`${block.task_guess || ''} ${block.summary || ''}`);
+  const tasks = Array.isArray(project?.tasks) ? project.tasks : [];
+  if (!tasks.length) return null;
 
-  if (projectName.includes('ironwood labs')) {
-    if (taskGuess.includes('brainstorm')) return findTaskId(project, ['Brainstorming']);
-    return findTaskId(project, ['R&D', 'Research']);
-  }
+  const exactGuess = findTaskId(project, [block.task_guess, block.summary]);
+  if (exactGuess) return exactGuess;
 
-  if (projectName.includes('ironwood overhead')) {
-    if (taskGuess.includes('build') || taskGuess.includes('program')) {
-      return findTaskId(project, ['Building Productivity Tools']);
+  const text = normalizeName(`${block.task_guess || ''} ${block.summary || ''}`);
+  const textTokens = new Set(tokenize(text));
+  const keywordGroups = [
+    { keywords: ['brainstorm', 'idea', 'ideate', 'outline', 'plan'], preferred: ['Brainstorming', 'Planning', 'Discovery'] },
+    { keywords: ['research', 'read', 'study', 'investigate', 'analysis', 'news'], preferred: ['Research', 'Research and News', 'R&D', 'Discovery'] },
+    { keywords: ['build', 'program', 'code', 'dev', 'debug', 'implement', 'automation'], preferred: ['Programming', 'Building', 'Building Productivity Tools', 'Engineering', 'Development', 'R&D'] },
+    { keywords: ['design', 'ui', 'ux', 'brand', 'visual', 'creative'], preferred: ['Design', 'Creative'] },
+    { keywords: ['market', 'content', 'outreach', 'sales', 'prospect', 'bizdev'], preferred: ['Marketing', 'Business Development', 'Sales'] },
+    { keywords: ['project', 'manage', 'coordination', 'coordinating', 'ops', 'meeting'], preferred: ['Project Management', 'Coordinating', 'Operations'] },
+  ];
+
+  for (const group of keywordGroups) {
+    if (group.keywords.some((keyword) => text.includes(keyword) || textTokens.has(keyword))) {
+      const match = findTaskId(project, group.preferred);
+      if (match) return match;
     }
-    if (taskGuess.includes('business') || taskGuess.includes('linkedin') || taskGuess.includes('prospect')) {
-      return findTaskId(project, ['Business Development']);
+  }
+
+  let bestTaskId = null;
+  let bestScore = 0;
+  for (const task of tasks) {
+    const taskTokens = tokenize(task.name);
+    const overlap = taskTokens.filter((token) => textTokens.has(token)).length;
+    if (overlap > bestScore) {
+      bestScore = overlap;
+      bestTaskId = task.id;
     }
-    return findTaskId(project, ['Research and News']);
   }
 
-  if (taskGuess.includes('program')) return findTaskId(project, ['Programming', 'Building', 'R&D']);
-  if (taskGuess.includes('design')) return findTaskId(project, ['Design']);
-  if (taskGuess.includes('market')) return findTaskId(project, ['Marketing', 'Business Development']);
-  if (taskGuess.includes('research')) return findTaskId(project, ['Research and News', 'R&D', 'Research']);
-  if (taskGuess.includes('project management') || taskGuess.includes('coordinat')) {
-    return findTaskId(project, ['Project Management', 'Coordinating']);
-  }
-
-  return null;
+  return bestScore > 0 ? bestTaskId : null;
 }
 
 function summarizeBlock(block) {

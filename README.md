@@ -14,6 +14,12 @@ It does three things:
 
 This repo is the public extraction of a private workflow. It ships with offline sample fixtures so you can verify the full path without my local services.
 
+## At a glance
+
+- Keep the obvious routing logic deterministic.
+- Escalate only the fuzzy leftovers to Codex.
+- Verify everything offline before you point it at a real API.
+
 ## Why this is useful
 
 Most AI-assisted workdays leave behind fragmented evidence: app usage, URLs, rough time blocks, daily notes. The painful part is not storing that data. The painful part is turning it into accurate time entries without manually re-living the day.
@@ -99,7 +105,7 @@ If your upstream system exposes compatible endpoints, you can submit routed bloc
 harvest-activity-router \
   --report-file /path/to/report.json \
   --projects-file /path/to/projects.json \
-  --api-base http://localhost:8293/api \
+  --api-base http://127.0.0.1:8787/api \
   --submit
 ```
 
@@ -126,5 +132,5 @@ npm run dry-run
 ## Adaptation notes
 
 - Keep your deterministic routing rules small and explicit.
-- Put provider-specific logic in your own `inferTaskId` layer.
+- Tune `inferTaskId` around your own task names and vocabulary instead of hard-coding one client's naming scheme.
 - Do not feed private logs or browser history into a public repo without redaction.

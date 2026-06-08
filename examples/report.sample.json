@@ -25,7 +25,7 @@
       "task_guess": "Unknown",
       "summary": "Mixed Slack triage, browser research, and project cleanup",
       "hours": 0.5,
-      "raw_activities": "{\"apps\":{\"Slack\":{\"count\":10},\"Google Chrome\":{\"count\":18}},\"urls\":{\"https://slack.com/app_redirect\":3,\"https://example.com/case-study\":2}}"
+      "raw_activities": "{\"apps\":{\"Chat\":{\"count\":10},\"Google Chrome\":{\"count\":18}},\"urls\":{\"https://workspace.example.com/thread\":3,\"https://example.com/case-study\":2}}"
     }
   ]
 }
